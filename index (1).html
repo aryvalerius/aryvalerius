@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question ❤💕</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:#ff4f8b;
+    font-size:3em;
+    animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.hearts{
+    font-size:2em;
+    animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    margin:10px;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff4f8b;
+    color:white;
+}
+
+#noBtn{
+    background:#888;
+    color:white;
+}
+
+#message{
+    margin-top:20px;
+    color:#ff4f8b;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hearts">💖✨💖✨💖</div>
+
+    <h1>Do You Love Me? ❤💕</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 😢</button>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let noCount = 0;
+let yesSize = 1;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+const noTexts = [
+    "Are you sure? 😭",
+    "Really sure? 🥺",
+    "Think again 😔",
+    "Last chance 😢",
+    "Seriously?! 💔"
+];
+
+noBtn.addEventListener("click", () => {
+    if(noCount < 5){
+        noBtn.innerText = noTexts[noCount];
+
+        yesSize += 0.8;
+        yesBtn.style.transform = `scale(${yesSize})`;
+
+        noCount++;
+
+        if(noCount === 5){
+            noBtn.style.display = "none";
+
+            yesBtn.style.position = "fixed";
+            yesBtn.style.left = "0";
+            yesBtn.style.top = "0";
+            yesBtn.style.width = "100vw";
+            yesBtn.style.height = "100vh";
+            yesBtn.style.fontSize = "70px";
+            yesBtn.style.borderRadius = "0";
+            yesBtn.innerHTML = "YES 💖";
+        }
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        flex-direction:column;
+        background:linear-gradient(135deg,#ff9fc5,#ffd6e7);
+        font-family:Arial;
+        text-align:center;
+    ">
+        <h1 style="font-size:70px;color:white;">
+            YAYYY! 💖
+        </h1>
+
+        <p style="font-size:35px;color:white;">
+            I Knew You Loved Me! 🥰✨love you too canna
+        </p>
+
+        <div style="font-size:80px;">
+            💖💕💖💕💖
+        </div>
+    </div>
+    `;
+});
+</script>
+
+</body>
+</html>
